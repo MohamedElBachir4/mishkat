@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MISHKAT AL-MADINAH – Intensive Arabic in Madinah</title>
+<meta name="description" content="Study Arabic in Madinah with MISHKAT AL-MADINAH. Intensive courses, accommodation included, English-speaking support, and 2 Umrahs.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          emerald: { DEFAULT: '#0F5E4D', light: '#1a7a65', dark: '#0a4035' },
+          gold: { DEFAULT: '#C9A227', light: '#e0b83a', dark: '#a88520' },
+        },
+        fontFamily: {
+          display: ['Playfair Display', 'Georgia', 'serif'],
+          body: ['Poppins', 'sans-serif'],
+          arabic: ['Amiri', 'serif'],
+        },
+      },
+    },
+  }
+</script>
+<style>
+  :root {
+    --emerald: #0F5E4D;
+    --emerald-light: #1a7a65;
+    --gold: #C9A227;
+    --gold-light: #e0b83a;
+  }
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; }
+
+  /* ── Navbar ── */
+  #navbar { transition: background 0.3s, box-shadow 0.3s; }
+  #navbar.scrolled { background: white !important; box-shadow: 0 2px 20px rgba(15,94,77,.12); }
+  #navbar.scrolled .nav-link { color: #0F5E4D !important; }
+  #navbar.scrolled .logo-text { color: #0F5E4D !important; }
+
+  /* ── Hero Slider ── */
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+  .slide.active { opacity: 1; }
+  .slide-img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-overlay { background: linear-gradient(135deg, rgba(15,94,77,0.80) 0%, rgba(0,0,0,0.50) 100%); }
+
+  /* ── Countdown ── */
+  .countdown-box { background: rgba(255,255,255,0.08); backdrop-filter: blur(8px); border: 1px solid rgba(201,162,39,0.35); }
+
+  /* ── Cards ── */
+  .glass-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border: 1px solid rgba(15,94,77,0.1); }
+  .package-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .package-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(15,94,77,0.18); }
+  .package-card.featured { background: linear-gradient(145deg, #0F5E4D, #1a7a65); }
+
+  /* ── Feature Cards (Why Choose) ── */
+  .feature-card {
+    position: relative;
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2rem 1.75rem 1.75rem;
+    border: 1px solid rgba(15,94,77,0.08);
+    box-shadow: 0 4px 24px rgba(15,94,77,0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--emerald), var(--emerald-light));
+    transition: height 0.35s ease;
+  }
+  .feature-card.gold-accent::before {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(15,94,77,0.07) 0%, transparent 70%);
+    transition: transform 0.35s ease;
+    pointer-events: none;
+  }
+  .feature-card.gold-accent::after {
+    background: radial-gradient(circle, rgba(201,162,39,0.1) 0%, transparent 70%);
+  }
+  .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(15,94,77,0.14);
+    border-color: rgba(15,94,77,0.18);
+  }
+  .feature-card:hover::before { height: 6px; }
+  .feature-card:hover::after { transform: scale(1.3); }
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: transform 0.35s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .feature-card:hover .feature-icon { transform: scale(1.1) rotate(-3deg); }
+  .feature-icon.emerald {
+    background: linear-gradient(135deg, rgba(15,94,77,0.14), rgba(15,94,77,0.05));
+    box-shadow: 0 4px 14px rgba(15,94,77,0.1);
+  }
+  .feature-icon.gold {
+    background: linear-gradient(135deg, rgba(201,162,39,0.18), rgba(201,162,39,0.06));
+    box-shadow: 0 4px 14px rgba(201,162,39,0.12);
+  }
+  .feature-num {
+    position: absolute;
+    top: 1.1rem; right: 1.25rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: rgba(15,94,77,0.07);
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .feature-card.gold-accent .feature-num { color: rgba(201,162,39,0.12); }
+
+  /* ── Text Library Cards ── */
+  .text-card {
+    display: block;
+    position: relative;
+    background: white;
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    border: 1px solid rgba(15,94,77,0.08);
+    box-shadow: 0 4px 20px rgba(15,94,77,0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    overflow: hidden;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .text-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--emerald), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .text-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(15,94,77,0.14);
+    border-color: rgba(15,94,77,0.18);
+  }
+  .text-card:hover::before { transform: scaleX(1); }
+  .text-card-icon {
+    width: 2.75rem; height: 2.75rem;
+    border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, rgba(15,94,77,0.1), rgba(201,162,39,0.08));
+  }
+  .text-card-preview {
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    text-align: right;
+    direction: rtl;
+    line-height: 2;
+    color: var(--emerald);
+    margin: 0.75rem 0 1.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .text-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(15,94,77,0.07);
+  }
+  .text-card-arrow {
+    width: 2rem; height: 2rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    color: var(--gold);
+    background: rgba(201,162,39,0.1);
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+  }
+  .text-card:hover .text-card-arrow {
+    background: var(--gold);
+    color: white;
+    transform: translateX(4px);
+  }
+
+  /* ── Flip Cards ── */
+  .flip-card { perspective: 1000px; height: 180px; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+  .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem; }
+  .flip-front { background: white; border: 1px solid rgba(15,94,77,0.12); }
+  .flip-back { background: linear-gradient(135deg, #0F5E4D, #1a7a65); color: white; transform: rotateY(180deg); }
+
+  /* ── Gallery Lightbox ── */
+  #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; align-items: center; justify-content: center; }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 0.75rem; }
+
+  /* ── Testimonials Slider ── */
+  .testimonial-item { display: none; }
+  .testimonial-item.active { display: block; }
+
+  /* ── FAQ Accordion ── */
+  .faq-item {
+    background: white;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(15,94,77,0.08);
+    box-shadow: 0 4px 20px rgba(15,94,77,0.05);
+    overflow: hidden;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .faq-item:hover {
+    box-shadow: 0 8px 28px rgba(15,94,77,0.1);
+    border-color: rgba(15,94,77,0.14);
+  }
+  .faq-item.open {
+    border-color: rgba(201,162,39,0.4);
+    box-shadow: 0 12px 40px rgba(15,94,77,0.12);
+  }
+  .faq-trigger { transition: background 0.3s ease; }
+  .faq-item.open .faq-trigger {
+    background: linear-gradient(135deg, rgba(15,94,77,0.05), rgba(201,162,39,0.05));
+  }
+  .faq-q-num {
+    flex-shrink: 0;
+    width: 2.25rem; height: 2.25rem;
+    border-radius: 0.625rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--emerald);
+    background: rgba(15,94,77,0.08);
+    transition: background 0.3s, color 0.3s;
+  }
+  .faq-item.open .faq-q-num {
+    background: var(--emerald);
+    color: white;
+  }
+  .faq-icon-wrap {
+    flex-shrink: 0;
+    width: 2.25rem; height: 2.25rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(201,162,39,0.12);
+    transition: background 0.3s;
+  }
+  .faq-item.open .faq-icon-wrap { background: var(--gold); }
+  .faq-icon {
+    transition: transform 0.35s ease, color 0.3s;
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: white; }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+  .faq-answer.open { max-height: 400px; }
+  .faq-answer-inner {
+    padding: 1rem 1.5rem 1.25rem 4.25rem;
+    border-top: 1px solid rgba(15,94,77,0.07);
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* ── Scroll reveal ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Ornament divider ── */
+  .ornament { display: flex; align-items: center; gap: 1rem; }
+  .ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, #C9A227, transparent); }
+
+  /* ── Gold underline ── */
+  .gold-underline { position: relative; }
+  .gold-underline::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: #C9A227; border-radius: 2px; }
+
+  /* ── Section label ── */
+  .section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A227; font-weight: 600; }
+
+  /* ── WhatsApp float ── */
+  #wa-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; }
+
+  /* ── Blog pagination ── */
+  .blog-page { display: none; }
+  .blog-page.active { display: grid; }
+
+  /* masonry-style gallery */
+  .gallery-grid { columns: 3; column-gap: 0.75rem; }
+  .gallery-item { break-inside: avoid; margin-bottom: 0.75rem; overflow: hidden; border-radius: 0.75rem; cursor: pointer; }
+  .gallery-item img { width: 100%; display: block; transition: transform 0.4s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  @media(max-width: 768px) { .gallery-grid { columns: 2; } }
+  @media(max-width: 480px) { .gallery-grid { columns: 1; } }
+</style>
+</head>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+<!-- ══════════════════════════════════ NAVBAR ══════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 flex items-center justify-between">
+  <a href="#" class="flex items-center gap-2">
+    <span class="text-2xl">☪</span>
+    <span class="logo-text font-display font-bold text-xl text-white tracking-wide">MISHKAT <span style="color:#C9A227">AL-MADINAH</span></span>
+  </a>
+  <div class="hidden lg:flex items-center gap-7">
+    <a href="#hero" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">Home</a>
+    <a href="#packages" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">Book Now</a>
+    <a href="#courses" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">Online Courses</a>
+    <a href="#library" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">Library</a>
+    <a href="#about" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">About Us</a>
+    <a href="#faq" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">FAQ</a>
+    <a href="#blog" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">Blog</a>
+    <a href="#contact" class="nav-link text-white text-sm font-medium hover:text-gold-light transition-colors">Contact</a>
+    <a href="#packages" class="bg-gold hover:bg-gold-light text-white text-sm font-semibold px-5 py-2 rounded-full transition-all shadow-md hover:shadow-lg" style="background:#C9A227">Book Now</a>
+  </div>
+  <!-- Mobile hamburger -->
+  <button id="hamburger" class="lg:hidden text-white focus:outline-none" aria-label="Toggle menu">
+    <svg id="ham-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+</nav>
+<!-- Mobile menu -->
+<div id="mobile-menu" class="fixed top-0 left-0 right-0 z-40 hidden pt-20 pb-8 px-6 shadow-xl" style="background:#0F5E4D">
+  <div class="flex flex-col gap-4">
+    <a href="#hero" class="mobile-link text-white font-medium border-b border-white/10 pb-3">Home</a>
+    <a href="#packages" class="mobile-link text-white font-medium border-b border-white/10 pb-3">Book Now</a>
+    <a href="#courses" class="mobile-link text-white font-medium border-b border-white/10 pb-3">Online Courses</a>
+    <a href="#library" class="mobile-link text-white font-medium border-b border-white/10 pb-3">Library</a>
+    <a href="#about" class="mobile-link text-white font-medium border-b border-white/10 pb-3">About Us</a>
+    <a href="#faq" class="mobile-link text-white font-medium border-b border-white/10 pb-3">FAQ</a>
+    <a href="#blog" class="mobile-link text-white font-medium border-b border-white/10 pb-3">Blog</a>
+    <a href="#contact" class="mobile-link text-white font-medium pb-3">Contact</a>
+    <a href="#packages" class="mt-2 text-center py-3 rounded-full font-semibold text-white" style="background:#C9A227">Book Now</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ HERO ══════════════════════════════════ -->
+<section id="hero" class="relative h-screen overflow-hidden">
+  <div id="slider" class="absolute inset-0">
+    <div class="slide active"><img class="slide-img" src="https://png.pngtree.com/background/20250102/original/pngtree-serene-view-of-masjid-al-nabawi-in-daylight-medina-picture-image_16078120.jpg" alt="المسجد النبوي - المدينة المنورة"/></div>
+    <div class="slide"><img class="slide-img" src="https://pbs.twimg.com/media/BPEdnTBCYAABNYm.jpg" alt="الكعبة المشرفة - مكة المكرمة"/></div>
+    <div class="slide"><img class="slide-img" src="https://images.unsplash.com/photo-1646424857576-2a66db82a65c?w=1600&auto=format&fit=crop" alt="المسجد النبوي والقبة الخضراء - المدينة المنورة"/></div>
+    <div class="slide"><img class="slide-img" src="https://images.unsplash.com/photo-1694112901375-1ad46056820d?w=1600&auto=format&fit=crop" alt="الكعبة المشرفة والطائفون - مكة المكرمة"/></div>
+    <div class="slide"><img class="slide-img" src="https://aljamaa.com/ar/wp-content/uploads/2017/08/%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9-759x500.jpg" alt="داخل المسجد النبوي - المدينة المنورة"/></div>
+  </div>
+  <div class="hero-overlay absolute inset-0"></div>
+  <!-- Slider controls -->
+  <button id="prev-slide" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center text-white border border-white/30 hover:bg-white/20 transition" aria-label="Previous">&#8592;</button>
+  <button id="next-slide" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center text-white border border-white/30 hover:bg-white/20 transition" aria-label="Next">&#8594;</button>
+  <!-- Dots -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="slider-dots"></div>
+  <!-- Hero content -->
+  <div class="relative z-10 h-full flex items-center px-6 md:px-16 lg:px-24">
+    <div class="max-w-2xl text-white">
+      <p class="section-label mb-4">Est. 2024 · Madinah Al-Munawwarah</p>
+      <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+        Intensive Arabic<br/><span style="color:#C9A227">Program in Madinah</span>
+      </h1>
+      <p class="text-white/80 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
+        MISHKAT AL-MADINAH provides an immersive journey into Arabic language and Islamic culture, with structured lessons, accommodation, and full learner support.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-10">
+        <div class="flex items-center gap-2 text-sm"><span style="color:#C9A227">✓</span> 2 hours of classes per day</div>
+        <div class="flex items-center gap-2 text-sm"><span style="color:#C9A227">✓</span> Accommodation included</div>
+        <div class="flex items-center gap-2 text-sm"><span style="color:#C9A227">✓</span> 2 Umrahs included</div>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="#packages" class="px-8 py-3 rounded-full font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:-translate-y-1" style="background:#C9A227">See Packages & Book</a>
+        <a href="#packages" class="px-8 py-3 rounded-full font-semibold text-white border border-white/50 hover:bg-white/15 transition-all">See Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ COUNTDOWN ══════════════════════════════════ -->
+<section class="py-16 px-6" style="background: linear-gradient(135deg, #0F5E4D, #0a4035)">
+  <div class="max-w-4xl mx-auto text-center text-white">
+    <p class="section-label mb-3" style="color:#C9A227">Limited Spots Available</p>
+    <h2 class="font-display text-3xl md:text-4xl font-bold mb-10">Registrations close in:</h2>
+    <div class="flex justify-center gap-4 md:gap-8 mb-8">
+      <div class="countdown-box rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[110px]">
+        <div id="cd-days" class="font-display text-4xl md:text-6xl font-bold" style="color:#C9A227">00</div>
+        <div class="text-xs md:text-sm text-white/70 mt-1 uppercase tracking-widest">Days</div>
+      </div>
+      <div class="countdown-box rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[110px]">
+        <div id="cd-hours" class="font-display text-4xl md:text-6xl font-bold" style="color:#C9A227">00</div>
+        <div class="text-xs md:text-sm text-white/70 mt-1 uppercase tracking-widest">Hours</div>
+      </div>
+      <div class="countdown-box rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[110px]">
+        <div id="cd-mins" class="font-display text-4xl md:text-6xl font-bold" style="color:#C9A227">00</div>
+        <div class="text-xs md:text-sm text-white/70 mt-1 uppercase tracking-widest">Minutes</div>
+      </div>
+      <div class="countdown-box rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[110px]">
+        <div id="cd-secs" class="font-display text-4xl md:text-6xl font-bold" style="color:#C9A227">00</div>
+        <div class="text-xs md:text-sm text-white/70 mt-1 uppercase tracking-widest">Seconds</div>
+      </div>
+    </div>
+    <p class="text-white/60 text-sm">Registrations close automatically when capacity is reached.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ PACKAGES ══════════════════════════════════ -->
+<section id="packages" class="py-20 px-6 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Choose Your Path</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold gold-underline mb-2" style="color:#0F5E4D">Our Packages</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mt-12">
+      <!-- Essential -->
+      <div class="package-card bg-white rounded-3xl shadow-md overflow-hidden reveal">
+        <div class="p-1.5" style="background:#0F5E4D"></div>
+        <div class="p-8">
+          <p class="section-label mb-2">Starter</p>
+          <h3 class="font-display text-2xl font-bold mb-1" style="color:#0F5E4D">Essential</h3>
+          <p class="text-4xl font-display font-bold my-4" style="color:#C9A227">From <span class="text-2xl">$</span>1,490</p>
+          <p class="text-gray-500 text-sm mb-6">Perfect entry into Arabic learning in Madinah.</p>
+          <ul class="space-y-3 mb-8 text-sm text-gray-700">
+            <li class="flex gap-2 items-center"><span style="color:#0F5E4D">✓</span> Daily Arabic classes (2h)</li>
+            <li class="flex gap-2 items-center"><span style="color:#0F5E4D">✓</span> Shared accommodation</li>
+            <li class="flex gap-2 items-center"><span style="color:#0F5E4D">✓</span> English-speaking support</li>
+            <li class="flex gap-2 items-center"><span style="color:#0F5E4D">✓</span> Airport pick-up</li>
+            <li class="flex gap-2 items-center text-gray-300"><span>✗</span> Private room</li>
+            <li class="flex gap-2 items-center text-gray-300"><span>✗</span> Umrah included</li>
+          </ul>
+          <a href="#contact" class="block text-center border-2 py-3 rounded-full font-semibold transition-all hover:text-white hover:bg-emerald" style="border-color:#0F5E4D; color:#0F5E4D; --tw-bg-opacity:1" onmouseover="this.style.background='#0F5E4D';this.style.color='white'" onmouseout="this.style.background='';this.style.color='#0F5E4D'">Book Essential</a>
+        </div>
+      </div>
+      <!-- Premium (featured) -->
+      <div class="package-card featured rounded-3xl shadow-2xl overflow-hidden reveal" style="transform: scale(1.04);">
+        <div class="p-8 text-white">
+          <span class="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block" style="background:#C9A227">Most Popular</span>
+          <h3 class="font-display text-2xl font-bold mb-1 text-white">Premium</h3>
+          <p class="text-4xl font-display font-bold my-4" style="color:#C9A227">From <span class="text-2xl">$</span>2,290</p>
+          <p class="text-white/70 text-sm mb-6">Full immersion with Umrah experience included.</p>
+          <ul class="space-y-3 mb-8 text-sm text-white/90">
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Intensive Arabic program</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Private room</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> 2 Umrahs included</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> English-speaking support</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Airport transfer</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Study materials included</li>
+          </ul>
+          <a href="#contact" class="block text-center py-3 rounded-full font-semibold transition-all hover:-translate-y-1" style="background:#C9A227; color:white">Book Premium</a>
+        </div>
+      </div>
+      <!-- VIP -->
+      <div class="package-card bg-white rounded-3xl shadow-md overflow-hidden reveal">
+        <div class="p-1.5" style="background:#C9A227"></div>
+        <div class="p-8">
+          <p class="section-label mb-2" style="color:#C9A227">Exclusive</p>
+          <h3 class="font-display text-2xl font-bold mb-1" style="color:#0F5E4D">VIP</h3>
+          <p class="text-4xl font-display font-bold my-4" style="color:#C9A227">From <span class="text-2xl">$</span>3,990</p>
+          <p class="text-gray-500 text-sm mb-6">The ultimate personalized Arabic journey.</p>
+          <ul class="space-y-3 mb-8 text-sm text-gray-700">
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Personalized learning plan</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Luxury accommodation</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Private transport</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> 2 Umrahs + Ziyarah tours</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> 1-on-1 teacher sessions</li>
+            <li class="flex gap-2 items-center"><span style="color:#C9A227">✓</span> Concierge service</li>
+          </ul>
+          <a href="#contact" class="block text-center py-3 rounded-full font-semibold transition-all text-white hover:-translate-y-1" style="background:#C9A227">Book VIP</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ ARABIC READING ══════════════════════════════════ -->
+<section id="courses" class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <p class="section-label mb-3">Free Resource</p>
+      <h2 class="font-display text-4xl font-bold mb-5 leading-tight" style="color:#0F5E4D">Arabic Reading<br/>Without Vowel Marks</h2>
+      <p class="text-gray-600 leading-relaxed mb-4">The article that helps you finally start reading Arabic without vowel marks — a step-by-step guide using simple cues and practical exercises.</p>
+      <p class="text-gray-500 text-sm mb-8">Thousands of students have used this method to unlock the Quran and classical Islamic texts independently. No prior experience needed.</p>
+      <a href="#library" class="inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all" style="background:#0F5E4D">
+        Read Article <span>→</span>
+      </a>
+    </div>
+    <div class="reveal">
+      <div class="rounded-3xl overflow-hidden shadow-2xl relative">
+        <img src="https://images.unsplash.com/photo-1646424857576-2a66db82a65c?w=800&auto=format&fit=crop" alt="المسجد النبوي - المدينة المنورة" class="w-full h-80 object-cover"/>
+        <div class="absolute inset-0 flex items-end p-6" style="background:linear-gradient(to top, rgba(15,94,77,0.8), transparent)">
+          <p class="font-arabic text-white text-2xl text-right">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ WHY CHOOSE US ══════════════════════════════════ -->
+<section id="about" class="py-20 px-6 relative overflow-hidden" style="background:linear-gradient(180deg,#f9fafb 0%,#eef3f0 100%)">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Our Commitment</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold gold-underline mb-2" style="color:#0F5E4D">Why Choose MISHKAT?</h2>
+      <p class="text-gray-500 mt-8 max-w-xl mx-auto text-sm leading-relaxed">Everything you need for a focused, supported, and spiritually enriching Arabic journey in the heart of Madinah.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-12">
+      <div class="feature-card reveal">
+        <span class="feature-num">01</span>
+        <div class="feature-icon emerald">👨‍🏫</div>
+        <h3 class="font-display font-bold text-lg mb-2 relative z-10" style="color:#0F5E4D">Qualified Teachers</h3>
+        <p class="text-gray-500 text-sm leading-relaxed relative z-10">Native Arabic speakers with ijaza in language teaching, trained in the Madinah methodology.</p>
+      </div>
+      <div class="feature-card gold-accent reveal">
+        <span class="feature-num">02</span>
+        <div class="feature-icon gold">🕌</div>
+        <h3 class="font-display font-bold text-lg mb-2 relative z-10" style="color:#0F5E4D">Islamic Environment</h3>
+        <p class="text-gray-500 text-sm leading-relaxed relative z-10">Study steps away from Masjid Al-Nabawi in an atmosphere of knowledge and spirituality.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-num">03</span>
+        <div class="feature-icon emerald">🏠</div>
+        <h3 class="font-display font-bold text-lg mb-2 relative z-10" style="color:#0F5E4D">Accommodation Included</h3>
+        <p class="text-gray-500 text-sm leading-relaxed relative z-10">Comfortable, carefully selected lodging near Al-Masjid An-Nabawi included in all packages.</p>
+      </div>
+      <div class="feature-card gold-accent reveal">
+        <span class="feature-num">04</span>
+        <div class="feature-icon gold">🗣️</div>
+        <h3 class="font-display font-bold text-lg mb-2 relative z-10" style="color:#0F5E4D">English Support</h3>
+        <p class="text-gray-500 text-sm leading-relaxed relative z-10">Bilingual coordinators available to help you settle in and make the most of your stay.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-num">05</span>
+        <div class="feature-icon emerald">📅</div>
+        <h3 class="font-display font-bold text-lg mb-2 relative z-10" style="color:#0F5E4D">Flexible Programs</h3>
+        <p class="text-gray-500 text-sm leading-relaxed relative z-10">Sessions of 2, 4, or 8 weeks available year-round, adapted to your schedule and goals.</p>
+      </div>
+      <div class="feature-card gold-accent reveal">
+        <span class="feature-num">06</span>
+        <div class="feature-icon gold">👥</div>
+        <h3 class="font-display font-bold text-lg mb-2 relative z-10" style="color:#0F5E4D">Small Group Learning</h3>
+        <p class="text-gray-500 text-sm leading-relaxed relative z-10">Maximum 8 students per class ensures personalised attention and rapid progress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ QURANIC VOCABULARY ══════════════════════════════════ -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Vocabulary</p>
+      <h2 class="font-display text-4xl font-bold gold-underline mb-2" style="color:#0F5E4D">Quranic Words</h2>
+      <p class="text-gray-500 mt-6 text-sm">Hover each card to discover more</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mt-10">
+      <!-- flip cards -->
+      <div class="flip-card reveal">
+        <div class="flip-inner shadow-md rounded-2xl">
+          <div class="flip-front shadow-none">
+            <p class="font-arabic text-5xl mb-2" style="color:#0F5E4D">رَحْمَة</p>
+            <p class="text-sm font-medium text-gray-600">Rahmah</p>
+          </div>
+          <div class="flip-back">
+            <p class="font-display text-2xl font-bold mb-1" style="color:#C9A227">Mercy</p>
+            <p class="text-xs text-center text-white/80">"وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ"</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card reveal">
+        <div class="flip-inner shadow-md rounded-2xl">
+          <div class="flip-front shadow-none">
+            <p class="font-arabic text-5xl mb-2" style="color:#0F5E4D">نُور</p>
+            <p class="text-sm font-medium text-gray-600">Nur</p>
+          </div>
+          <div class="flip-back">
+            <p class="font-display text-2xl font-bold mb-1" style="color:#C9A227">Light</p>
+            <p class="text-xs text-center text-white/80">"اللَّهُ نُورُ السَّمَاوَاتِ"</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card reveal">
+        <div class="flip-inner shadow-md rounded-2xl">
+          <div class="flip-front shadow-none">
+            <p class="font-arabic text-5xl mb-2" style="color:#0F5E4D">صَبْر</p>
+            <p class="text-sm font-medium text-gray-600">Sabr</p>
+          </div>
+          <div class="flip-back">
+            <p class="font-display text-2xl font-bold mb-1" style="color:#C9A227">Patience</p>
+            <p class="text-xs text-center text-white/80">"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card reveal">
+        <div class="flip-inner shadow-md rounded-2xl">
+          <div class="flip-front shadow-none">
+            <p class="font-arabic text-5xl mb-2" style="color:#0F5E4D">هُدَى</p>
+            <p class="text-sm font-medium text-gray-600">Huda</p>
+          </div>
+          <div class="flip-back">
+            <p class="font-display text-2xl font-bold mb-1" style="color:#C9A227">Guidance</p>
+            <p class="text-xs text-center text-white/80">"ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى"</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card reveal">
+        <div class="flip-inner shadow-md rounded-2xl">
+          <div class="flip-front shadow-none">
+            <p class="font-arabic text-5xl mb-2" style="color:#0F5E4D">عِلْم</p>
+            <p class="text-sm font-medium text-gray-600">Ilm</p>
+          </div>
+          <div class="flip-back">
+            <p class="font-display text-2xl font-bold mb-1" style="color:#C9A227">Knowledge</p>
+            <p class="text-xs text-center text-white/80">"وَقُل رَّبِّ زِدْنِي عِلْمًا"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ VOCALIZED TEXTS ══════════════════════════════════ -->
+<section id="library" class="py-20 px-6" style="background:#f8f6f0">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Practice</p>
+      <h2 class="font-display text-4xl font-bold gold-underline mb-2" style="color:#0F5E4D">Vocalized Arabic Texts</h2>
+      <p class="text-gray-500 mt-8 max-w-lg mx-auto text-sm leading-relaxed">Select a text to open its dedicated page with full vocalization, audio, and study resources.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+      <a href="#" class="text-card reveal" data-page="al-fatiha">
+        <div class="text-card-icon">📖</div>
+        <p class="section-label mb-1">Surah</p>
+        <h3 class="font-display font-bold text-lg mb-1" style="color:#0F5E4D">Surah Al-Fatiha</h3>
+        <p class="text-card-preview">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝</p>
+        <div class="text-card-footer">
+          <span class="text-xs text-gray-400 font-medium">7 verses · Beginner</span>
+          <span class="text-card-arrow">→</span>
+        </div>
+      </a>
+      <a href="#" class="text-card reveal" data-page="dua-knowledge">
+        <div class="text-card-icon">🤲</div>
+        <p class="section-label mb-1">Du'a</p>
+        <h3 class="font-display font-bold text-lg mb-1" style="color:#0F5E4D">Du'a for Knowledge</h3>
+        <p class="text-card-preview">رَبِّ زِدْنِي عِلْمًا ۝ وَارْزُقْنِي فَهْمًا</p>
+        <div class="text-card-footer">
+          <span class="text-xs text-gray-400 font-medium">Short du'a · All levels</span>
+          <span class="text-card-arrow">→</span>
+        </div>
+      </a>
+      <a href="#" class="text-card reveal" data-page="al-ikhlas">
+        <div class="text-card-icon">📜</div>
+        <p class="section-label mb-1">Surah</p>
+        <h3 class="font-display font-bold text-lg mb-1" style="color:#0F5E4D">Surah Al-Ikhlas</h3>
+        <p class="text-card-preview">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝</p>
+        <div class="text-card-footer">
+          <span class="text-xs text-gray-400 font-medium">4 verses · Beginner</span>
+          <span class="text-card-arrow">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ GALLERY ══════════════════════════════════ -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Our World</p>
+      <h2 class="font-display text-4xl font-bold gold-underline mb-2" style="color:#0F5E4D">Photo Gallery</h2>
+    </div>
+    <div class="gallery-grid mt-10">
+      <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1519817914152-22d216bb9170?w=1200"><img src="https://i.pinimg.com/736x/2b/5f/5c/2b5f5cc75b1f257de8ecf91371c3f4d7.jpg" alt="المسجد النبوي - المدينة المنورة"/></div>
+      <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1200"><img src="https://i.pinimg.com/736x/ea/46/51/ea46514d27735c2eceeebb6f81ca81fa.jpg" alt="الكعبة المشرفة - مكة المكرمة"/></div>
+      <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1646424857576-2a66db82a65c?w=1200"><img src="https://i.pinimg.com/736x/cc/65/e5/cc65e5379f0a8b861b5a72014b87e0c0.jpg" alt="القبة الخضراء - المدينة المنورة"/></div>
+      <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1694112901375-1ad46056820d?w=1200"><img src="https://i.pinimg.com/736x/b8/3c/52/b83c5250e60a5df76509f1e0b12f6132.jpg" alt="الكعبة والطائفون - مكة المكرمة"/></div>
+      <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1550411294-2a9e38a0c02f?w=1200"><img src="https://i.pinimg.com/736x/de/e5/71/dee5717788be9f37c68a8bd575fa17ee.jpg" alt="داخل المسجد النبوي - المدينة المنورة"/></div>
+      <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?w=1200"><img src="https://i.pinimg.com/736x/b3/d3/64/b3d364c4c4124cee144f986a12481e30.jpg" alt="المسجد الحرام - مكة المكرمة"/></div>
+    </div>
+  </div>
+</section>
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl font-light leading-none hover:text-gray-300">×</button>
+  <img id="lightbox-img" src="" alt="Gallery"/>
+</div>
+
+<!-- ══════════════════════════════════ TESTIMONIALS ══════════════════════════════════ -->
+<section class="py-20 px-6 bg-gray-50">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Student Stories</p>
+      <h2 class="font-display text-4xl font-bold gold-underline mb-2" style="color:#0F5E4D">Testimonials</h2>
+    </div>
+    <div class="relative reveal">
+      <div id="testimonial-container">
+        <div class="testimonial-item active text-center px-4 py-2">
+          <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-xl font-bold text-white border-4" style="border-color:#C9A227;background:#0F5E4D">AK</div>
+          <div class="flex justify-center gap-1 mb-4" style="color:#C9A227">★★★★★</div>
+          <p class="text-gray-600 text-base md:text-lg italic leading-relaxed mb-5 max-w-2xl mx-auto">"The most transformative experience of my life. In just 4 weeks in Madinah, my Arabic improved beyond anything I achieved in two years of classes back home."</p>
+          <p class="font-semibold" style="color:#0F5E4D">Ahmed K.</p>
+          <p class="text-gray-400 text-sm">🇬🇧 United Kingdom</p>
+        </div>
+        <div class="testimonial-item text-center px-4 py-2">
+          <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-xl font-bold text-white border-4" style="border-color:#C9A227;background:#0F5E4D">FR</div>
+          <div class="flex justify-center gap-1 mb-4" style="color:#C9A227">★★★★★</div>
+          <p class="text-gray-600 text-base md:text-lg italic leading-relaxed mb-5 max-w-2xl mx-auto">"The support team made everything so smooth. I felt safe, supported, and spiritually uplifted every single day. I will definitely return for a longer programme."</p>
+          <p class="font-semibold" style="color:#0F5E4D">Fatima R.</p>
+          <p class="text-gray-400 text-sm">🇨🇦 Canada</p>
+        </div>
+        <div class="testimonial-item text-center px-4 py-2">
+          <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-xl font-bold text-white border-4" style="border-color:#C9A227;background:#0F5E4D">YB</div>
+          <div class="flex justify-center gap-1 mb-4" style="color:#C9A227">★★★★★</div>
+          <p class="text-gray-600 text-base md:text-lg italic leading-relaxed mb-5 max-w-2xl mx-auto">"Studying Arabic while praying in Masjid Al-Nabawi is something words cannot capture. MISHKAT's teachers are exceptional, patient, and truly passionate."</p>
+          <p class="font-semibold" style="color:#0F5E4D">Yusuf B.</p>
+          <p class="text-gray-400 text-sm">🇺🇸 United States</p>
+        </div>
+        <div class="testimonial-item text-center px-4 py-2">
+          <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-xl font-bold text-white border-4" style="border-color:#C9A227;background:#0F5E4D">MS</div>
+          <div class="flex justify-center gap-1 mb-4" style="color:#C9A227">★★★★★</div>
+          <p class="text-gray-600 text-base md:text-lg italic leading-relaxed mb-5 max-w-2xl mx-auto">"From zero to reading the Quran unaided in 6 weeks. I could not have imagined this was possible. The small group made it feel like personal tutoring."</p>
+          <p class="font-semibold" style="color:#0F5E4D">Mariam S.</p>
+          <p class="text-gray-400 text-sm">🇫🇷 France</p>
+        </div>
+      </div>
+      <!-- Testimonial nav -->
+      <div class="flex justify-center gap-3 mt-8">
+        <button id="prev-test" onclick="changeTestimonial(-1)" class="w-10 h-10 rounded-full border flex items-center justify-center transition hover:bg-emerald hover:text-white hover:border-emerald" style="border-color:#0F5E4D;color:#0F5E4D" onmouseover="this.style.background='#0F5E4D';this.style.color='white'" onmouseout="this.style.background='';this.style.color='#0F5E4D'">←</button>
+        <div id="test-dots" class="flex gap-2 items-center"></div>
+        <button id="next-test" onclick="changeTestimonial(1)" class="w-10 h-10 rounded-full border flex items-center justify-center transition" style="border-color:#0F5E4D;color:#0F5E4D" onmouseover="this.style.background='#0F5E4D';this.style.color='white'" onmouseout="this.style.background='';this.style.color='#0F5E4D'">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FAQ ══════════════════════════════════ -->
+<section id="faq" class="py-20 px-6" style="background:linear-gradient(180deg,#fff 0%,#f0f4f2 100%)">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Questions</p>
+      <h2 class="font-display text-4xl font-bold gold-underline mb-2" style="color:#0F5E4D">Frequently Asked</h2>
+      <p class="text-gray-500 mt-8 max-w-lg mx-auto text-sm leading-relaxed">Find quick answers about programmes, accommodation, booking, and support before your journey to Madinah.</p>
+    </div>
+    <div class="space-y-4 mt-10">
+      <div class="faq-item reveal">
+        <button class="faq-trigger w-full flex items-center gap-4 px-6 py-5 text-left">
+          <span class="faq-q-num">01</span>
+          <span class="flex-1 font-display font-semibold text-base" style="color:#0F5E4D">How long is the programme?</span>
+          <span class="faq-icon-wrap"><span class="faq-icon">+</span></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Our programmes run for 2, 4, or 8 weeks. New intakes begin every month. Each session includes 2 hours of structured Arabic classes daily, plus self-study materials and online review resources.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger w-full flex items-center gap-4 px-6 py-5 text-left">
+          <span class="faq-q-num">02</span>
+          <span class="flex-1 font-display font-semibold text-base" style="color:#0F5E4D">Is accommodation included?</span>
+          <span class="faq-icon-wrap"><span class="faq-icon">+</span></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. All packages include accommodation within walking distance of Masjid Al-Nabawi. Essential includes shared rooms; Premium and VIP offer private rooms. Airport transfer is also included.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger w-full flex items-center gap-4 px-6 py-5 text-left">
+          <span class="faq-q-num">03</span>
+          <span class="flex-1 font-display font-semibold text-base" style="color:#0F5E4D">Can complete beginners join?</span>
+          <span class="faq-icon-wrap"><span class="faq-icon">+</span></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolutely. We welcome students at every level — from those who cannot yet read the Arabic alphabet to advanced learners. Our placement assessment ensures you join the right group from day one.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger w-full flex items-center gap-4 px-6 py-5 text-left">
+          <span class="faq-q-num">04</span>
+          <span class="flex-1 font-display font-semibold text-base" style="color:#0F5E4D">Is English support available?</span>
+          <span class="faq-icon-wrap"><span class="faq-icon">+</span></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. Our coordination team is bilingual (Arabic/English) and available 7 days a week for any administrative, logistical, or personal support you need during your stay.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger w-full flex items-center gap-4 px-6 py-5 text-left">
+          <span class="faq-q-num">05</span>
+          <span class="flex-1 font-display font-semibold text-base" style="color:#0F5E4D">Is online learning available?</span>
+          <span class="faq-icon-wrap"><span class="faq-icon">+</span></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. We offer a dedicated online Arabic programme for those unable to travel. Online students receive live sessions, recorded lessons, a personal tutor, and full access to our digital library.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger w-full flex items-center gap-4 px-6 py-5 text-left">
+          <span class="faq-q-num">06</span>
+          <span class="flex-1 font-display font-semibold text-base" style="color:#0F5E4D">How do I book?</span>
+          <span class="faq-icon-wrap"><span class="faq-icon">+</span></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Simply fill in the contact form below or send us a WhatsApp message. Our team will respond within 24 hours to confirm your intake date, package, and deposit details.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ BLOG ══════════════════════════════════ -->
+<section id="blog" class="py-20 px-6 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="section-label mb-3">Insights</p>
+      <h2 class="font-display text-4xl font-bold gold-underline mb-2" style="color:#0F5E4D">My Articles</h2>
+    </div>
+    <!-- Blog pages -->
+    <div id="blog-page-1" class="blog-page active grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 reveal">
+        <img src="https://i.pinimg.com/736x/b3/d3/64/b3d364c4c4124cee144f986a12481e30.jpg" alt="الكعبة المشرفة - مكة المكرمة" class="w-full h-44 object-cover"/>
+        <div class="p-5">
+          <p class="section-label mb-2">Language Tips</p>
+          <h3 class="font-display font-bold text-lg mb-2" style="color:#0F5E4D">Learn Arabic Faster</h3>
+          <p class="text-gray-500 text-sm mb-4">5 research-backed strategies that dramatically accelerate Arabic acquisition for adult learners.</p>
+          <a href="#" class="text-sm font-semibold" style="color:#C9A227">Read More →</a>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 reveal">
+        <img src="https://images.unsplash.com/photo-1519817914152-22d216bb9170?w=1200" alt="المسجد النبوي - المدينة المنورة" class="w-full h-44 object-cover"/>
+        <div class="p-5">
+          <p class="section-label mb-2">Student Life</p>
+          <h3 class="font-display font-bold text-lg mb-2" style="color:#0F5E4D">Life in Madinah</h3>
+          <p class="text-gray-500 text-sm mb-4">What a typical day looks like when you are studying Arabic just minutes from the Prophet's Mosque.</p>
+          <a href="#" class="text-sm font-semibold" style="color:#C9A227">Read More →</a>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 reveal">
+        <img src="https://images.unsplash.com/photo-1646424857576-2a66db82a65c?w=1200" alt="الكعبة المشرفة - مكة المكرمة" class="w-full h-44 object-cover"/>
+        <div class="p-5">
+          <p class="section-label mb-2">Grammar</p>
+          <h3 class="font-display font-bold text-lg mb-2" style="color:#0F5E4D">Arabic Grammar Basics</h3>
+          <p class="text-gray-500 text-sm mb-4">A beginner-friendly introduction to Arabic noun cases, verb patterns, and sentence structure.</p>
+          <a href="#" class="text-sm font-semibold" style="color:#C9A227">Read More →</a>
+        </div>
+      </div>
+    
+    </div>
+    <!-- Pagination -->
+    <div class="flex justify-center gap-3 mt-10">
+      <button onclick="showBlogPage(1)" id="blog-btn-1" class="w-10 h-10 rounded-full font-semibold text-sm transition-all text-white" style="background:#0F5E4D">1</button>
+      <button onclick="showBlogPage(2)" id="blog-btn-2" class="w-10 h-10 rounded-full font-semibold text-sm transition-all border" style="border-color:#0F5E4D;color:#0F5E4D">2</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ CONTACT ══════════════════════════════════ -->
+<section id="contact" class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
+    <div class="reveal">
+      <p class="section-label mb-3">Get In Touch</p>
+      <h2 class="font-display text-4xl font-bold mb-6" style="color:#0F5E4D">Contact Us</h2>
+      <p class="text-gray-500 mb-8 leading-relaxed">Ready to begin your journey? Our team is here to answer every question and guide you to the right programme.</p>
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(15,94,77,0.1)">📧</div>
+          <a href="mailto:info@mishkatalmadinah.com" class="text-gray-600 hover:text-emerald transition-colors text-sm">info@mishkatalmadinah.com</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(15,94,77,0.1)">📞</div>
+          <a href="tel:+966500000000" class="text-gray-600 hover:text-emerald transition-colors text-sm">+966 50 000 0000</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(37,211,102,0.1)">💬</div>
+          <a href="https://wa.me/966500000000" class="text-sm font-semibold" style="color:#25D366">WhatsApp us directly</a>
+        </div>
+      </div>
+      <div class="flex gap-4 mt-8">
+        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold transition hover:opacity-90" style="background:#0F5E4D">f</a>
+        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold transition hover:opacity-90" style="background:#C9A227">in</a>
+        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold transition hover:opacity-90" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">ig</a>
+        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold transition hover:opacity-90" style="background:#25D366">wa</a>
+      </div>
+      <!-- Map placeholder -->
+      <div class="mt-8 rounded-2xl overflow-hidden h-44 bg-gray-100 flex items-center justify-center" style="border:1px solid #e5e7eb">
+        <p class="text-gray-400 text-sm">📍 Al Madinah Al Munawwarah, Saudi Arabia</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <form id="contact-form" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Full Name *</label>
+          <input id="f-name" type="text" placeholder="Your name" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all" style="focus:border-color:#0F5E4D" onfocus="this.style.borderColor='#0F5E4D'" onblur="this.style.borderColor='#e5e7eb'"/>
+          <p id="f-name-err" class="text-red-500 text-xs mt-1 hidden">Please enter your name</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Email Address *</label>
+          <input id="f-email" type="email" placeholder="you@email.com" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all" onfocus="this.style.borderColor='#0F5E4D'" onblur="this.style.borderColor='#e5e7eb'"/>
+          <p id="f-email-err" class="text-red-500 text-xs mt-1 hidden">Please enter a valid email</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Package Interest</label>
+          <select id="f-package" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all" onfocus="this.style.borderColor='#0F5E4D'" onblur="this.style.borderColor='#e5e7eb'">
+            <option value="">Select a package...</option>
+            <option>Essential</option>
+            <option>Premium</option>
+            <option>VIP</option>
+            <option>Online Course</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Message *</label>
+          <textarea id="f-msg" rows="5" placeholder="Your questions or message..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none resize-none transition-all" onfocus="this.style.borderColor='#0F5E4D'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
+          <p id="f-msg-err" class="text-red-500 text-xs mt-1 hidden">Please write a message</p>
+        </div>
+        <button type="submit" id="form-btn" class="w-full py-4 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-md" style="background:#0F5E4D">
+          Send Message
+        </button>
+        <p id="form-success" class="hidden text-center text-sm font-medium py-3 rounded-xl" style="background:rgba(15,94,77,0.08);color:#0F5E4D">
+          ✓ Thank you! We'll be in touch within 24 hours.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FOOTER ══════════════════════════════════ -->
+<footer class="pt-16 pb-8 px-6" style="background:#0a2e27">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">☪</span>
+          <span class="font-display font-bold text-white text-lg">MISHKAT <span style="color:#C9A227">AL-MADINAH</span></span>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">Bringing the light of Arabic language and Islamic knowledge from the blessed city of Madinah to the world.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#hero" class="hover:text-gold-light transition-colors">Home</a></li>
+          <li><a href="#packages" class="hover:text-gold-light transition-colors">Packages</a></li>
+          <li><a href="#library" class="hover:text-gold-light transition-colors">Library</a></li>
+          <li><a href="#faq" class="hover:text-gold-light transition-colors">FAQ</a></li>
+          <li><a href="#contact" class="hover:text-gold-light transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Programmes</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-gold-light transition-colors">Essential Package</a></li>
+          <li><a href="#" class="hover:text-gold-light transition-colors">Premium Package</a></li>
+          <li><a href="#" class="hover:text-gold-light transition-colors">VIP Package</a></li>
+          <li><a href="#" class="hover:text-gold-light transition-colors">Online Courses</a></li>
+          <li><a href="#" class="hover:text-gold-light transition-colors">Free Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Newsletter</h4>
+        <p class="text-gray-400 text-sm mb-4">Get free Arabic tips and programme updates.</p>
+        <div class="flex gap-2">
+          <input type="email" placeholder="your@email.com" class="flex-1 bg-white/10 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold" style="focus:border-color:#C9A227"/>
+          <button class="px-4 py-2 rounded-lg text-white text-sm font-medium transition hover:opacity-90" style="background:#C9A227">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t pt-6 flex flex-col sm:flex-row justify-between items-center gap-4" style="border-color:rgba(255,255,255,0.08)">
+      <p class="text-gray-500 text-xs">© 2026 MISHKAT AL-MADINAH. All rights reserved.</p>
+      <div class="flex gap-4 text-gray-500 text-xs">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<div id="wa-float">
+  <a href="https://wa.me/966500000000" class="w-14 h-14 rounded-full flex items-center justify-center text-white text-2xl shadow-xl hover:scale-110 transition-all" style="background:#25D366" title="WhatsApp">
+    💬
+  </a>
+</div>
+
+<!-- ══════════════════════════════════ JAVASCRIPT ══════════════════════════════════ -->
+<script>
+/* ── Navbar ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const hamIcon = document.getElementById('ham-icon');
+const closeIcon = document.getElementById('close-icon');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('hidden') === false;
+  hamIcon.classList.toggle('hidden', open);
+  closeIcon.classList.toggle('hidden', !open);
+});
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+  mobileMenu.classList.add('hidden');
+  hamIcon.classList.remove('hidden');
+  closeIcon.classList.add('hidden');
+}));
+
+/* ── Hero Slider ── */
+const slides = document.querySelectorAll('.slide');
+const dotsContainer = document.getElementById('slider-dots');
+let currentSlide = 0, sliderInterval;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'w-2 h-2 rounded-full transition-all ' + (i === 0 ? 'scale-125' : 'bg-white/40');
+  if (i === 0) d.style.background = '#C9A227';
+  else d.style.background = 'rgba(255,255,255,0.4)';
+  d.addEventListener('click', () => goToSlide(i));
+  dotsContainer.appendChild(d);
+});
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dotsContainer.children[currentSlide].style.background = 'rgba(255,255,255,0.4)';
+  dotsContainer.children[currentSlide].classList.remove('scale-125');
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dotsContainer.children[currentSlide].style.background = '#C9A227';
+  dotsContainer.children[currentSlide].classList.add('scale-125');
+}
+function startSlider() { sliderInterval = setInterval(() => goToSlide(currentSlide + 1), 5000); }
+function resetSlider() { clearInterval(sliderInterval); startSlider(); }
+document.getElementById('next-slide').addEventListener('click', () => { goToSlide(currentSlide + 1); resetSlider(); });
+document.getElementById('prev-slide').addEventListener('click', () => { goToSlide(currentSlide - 1); resetSlider(); });
+startSlider();
+
+/* ── Countdown ── */
+const deadline = new Date('2026-06-15T00:00:00');
+function updateCountdown() {
+  const now = new Date(), diff = deadline - now;
+  if (diff <= 0) { ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '00'); return; }
+  const d = Math.floor(diff / 86400000),
+        h = Math.floor((diff % 86400000) / 3600000),
+        m = Math.floor((diff % 3600000) / 60000),
+        s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ── Text Library Cards (pages coming soon) ── */
+document.querySelectorAll('.text-card').forEach(card => {
+  card.addEventListener('click', e => {
+    e.preventDefault();
+    // Future: window.location.href = '/texts/' + card.dataset.page + '.html';
+  });
+});
+
+/* ── FAQ Accordion ── */
+document.querySelectorAll('.faq-trigger').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').classList.remove('open');
+    });
+    if (!wasOpen) {
+      item.classList.add('open');
+      answer.classList.add('open');
+    }
+  });
+});
+
+/* ── Testimonials ── */
+const testItems = document.querySelectorAll('.testimonial-item');
+let currentTest = 0;
+const testDotsEl = document.getElementById('test-dots');
+testItems.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'w-2.5 h-2.5 rounded-full transition-all';
+  d.style.background = i === 0 ? '#C9A227' : 'rgba(15,94,77,0.2)';
+  d.addEventListener('click', () => { goToTest(i); clearInterval(testInterval); });
+  testDotsEl.appendChild(d);
+});
+function goToTest(n) {
+  testItems[currentTest].classList.remove('active');
+  testDotsEl.children[currentTest].style.background = 'rgba(15,94,77,0.2)';
+  currentTest = (n + testItems.length) % testItems.length;
+  testItems[currentTest].classList.add('active');
+  testDotsEl.children[currentTest].style.background = '#C9A227';
+}
+function changeTestimonial(dir) { goToTest(currentTest + dir); }
+const testInterval = setInterval(() => goToTest(currentTest + 1), 4500);
+
+/* ── Gallery Lightbox ── */
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    img.src = item.dataset.src;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ── Blog pagination ── */
+function showBlogPage(n) {
+  document.querySelectorAll('.blog-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('[id^="blog-btn-"]').forEach(b => {
+    b.style.background = 'white';
+    b.style.color = '#0F5E4D';
+  });
+  document.getElementById('blog-page-' + n).classList.add('active');
+  const btn = document.getElementById('blog-btn-' + n);
+  btn.style.background = '#0F5E4D';
+  btn.style.color = 'white';
+  observeReveal();
+}
+
+/* ── Contact Form Validation ── */
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('f-name');
+  const email = document.getElementById('f-email');
+  const msg = document.getElementById('f-msg');
+  const nameErr = document.getElementById('f-name-err');
+  const emailErr = document.getElementById('f-email-err');
+  const msgErr = document.getElementById('f-msg-err');
+
+  [nameErr, emailErr, msgErr].forEach(el => { el.classList.add('hidden'); });
+  [name, email, msg].forEach(el => { el.style.borderColor = '#e5e7eb'; });
+
+  if (!name.value.trim()) { nameErr.classList.remove('hidden'); name.style.borderColor = '#ef4444'; valid = false; }
+  if (!email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { emailErr.classList.remove('hidden'); email.style.borderColor = '#ef4444'; valid = false; }
+  if (!msg.value.trim()) { msgErr.classList.remove('hidden'); msg.style.borderColor = '#ef4444'; valid = false; }
+
+  if (valid) {
+    document.getElementById('form-btn').style.display = 'none';
+    document.getElementById('form-success').classList.remove('hidden');
+    this.reset();
+  }
+});
+
+/* ── Scroll reveal ── */
+function observeReveal() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+}
+observeReveal();
+
+/* ── Smooth scroll for anchor links ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
